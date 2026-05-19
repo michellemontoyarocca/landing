@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --color-usil-navy: #11216a;
+  --color-usil-cyan: #00A3E0;
+  --font-sans: 'Inter', sans-serif;
+}

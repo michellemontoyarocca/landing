@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo Evaluaciones Laborales - Alumni USIL</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            usilnavy: '#002A54',
+            usilcyan: {
+              light: '#E5F6FD',
+              regular: '#00A3E0',
+              dark: '#0082B3'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 p-4 md:p-8 font-sans">
+
+<!-- ÁREA CENTRAL (Contenido a incrustar) -->
+<main id="alumni-content" class="max-w-4xl mx-auto">
+  
+  <div id="evaluaciones-module" class="space-y-6">
+
+    <!-- 1. Header & Stats -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+          <h1 class="text-2xl font-bold text-slate-800">Evaluaciones laborales</h1>
+          <p class="text-slate-500 mt-1">Conoce tus fortalezas y comportamientos predominantes</p>
+      </div>
+      <div class="flex gap-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 text-center min-w-[120px]">
+              <div class="text-2xl font-bold text-slate-800">4</div>
+              <div class="text-[10px] text-slate-500 uppercase font-bold tracking-wider mt-1">Evaluaciones</div>
+          </div>
+          <div class="bg-usilnavy rounded-xl shadow-sm border border-usilnavy p-4 text-center min-w-[120px] text-white">
+              <div class="text-2xl font-bold">1</div>
+              <div class="text-[10px] text-white/80 uppercase font-bold tracking-wider mt-1">Completadas</div>
+          </div>
+      </div>
+    </div>
+
+    <!-- 2. Nav Tabs -->
+    <div class="flex overflow-x-auto gap-2 border-b border-slate-200 pb-px hide-scrollbar">
+      <a href="#" class="px-4 py-3 text-sm font-bold text-usilcyan-dark border-b-2 border-usilcyan-regular whitespace-nowrap flex items-center gap-2">
+          <i data-lucide="clipboard-list" class="h-4 w-4"></i> Evaluaciones
+      </a>
+      <a href="#" class="px-4 py-3 text-sm font-semibold text-slate-500 hover:text-slate-800 hover:border-slate-300 border-b-2 border-transparent whitespace-nowrap flex items-center gap-2 transition-colors">
+          <i data-lucide="hand-heart" class="h-4 w-4"></i> Fortalezas
+      </a>
+      <a href="#" class="px-4 py-3 text-sm font-semibold text-slate-500 hover:text-slate-800 hover:border-slate-300 border-b-2 border-transparent whitespace-nowrap flex items-center gap-2 transition-colors">
+          <i data-lucide="circle-dashed" class="h-4 w-4"></i> DISC
+      </a>
+      <a href="#" class="px-4 py-3 text-sm font-semibold text-slate-500 hover:text-slate-800 hover:border-slate-300 border-b-2 border-transparent whitespace-nowrap flex items-center gap-2 transition-colors">
+          <i data-lucide="user-check" class="h-4 w-4"></i> Autorizaciones
+      </a>
+    </div>
+
+    <!-- 3. Alert Info Box -->
+    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-5 flex gap-4">
+      <div class="mt-1 flex-shrink-0">
+          <i data-lucide="lightbulb" class="h-8 w-8 text-yellow-500"></i>
+      </div>
+      <div class="text-sm text-slate-700 space-y-2">
+          <p><strong>Aumente su autoconocimiento</strong> a través de 4 evaluaciones que le permitirán tomar conciencia de tus fortalezas y comportamientos predominantes en ciertos entornos.</p>
+          <p>De esta manera, podrá elaborar un <strong>Currículum más coherente con su perfil</strong> y contar con más información para desempeñarse con seguridad en una entrevista.</p>
+          <p class="text-xs text-slate-500 flex items-center gap-1.5 pt-1">
+              <i data-lucide="lock" class="h-3.5 w-3.5"></i>
+              <strong>Los resultados serán visibles únicamente para usted.</strong>
+          </p>
+      </div>
+    </div>
+
+    <!-- 4. Test Cards Grid -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="h-5 w-5 text-slate-400"></i> Evaluaciones Disponibles
+          </h2>
+          <span class="bg-usilnavy text-white text-xs font-bold px-2.5 py-1 rounded-full">4</span>
+      </div>
+      <div class="p-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+              <!-- Test 1 (Completado) -->
+              <article class="border border-slate-200 rounded-xl p-5 flex flex-col hover:border-usilcyan-regular transition-colors shadow-sm relative group h-full">
+                  <div class="flex items-start gap-4 mb-4">
+                      <div class="w-12 h-12 bg-usilcyan-light/50 text-usilcyan-dark rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-usilcyan-light transition-colors">
+                          <i data-lucide="hand-heart" class="h-6 w-6"></i>
+                      </div>
+                      <div>
+                          <h3 class="font-bold text-slate-800 mb-1 leading-tight group-hover:text-usilcyan-dark transition-colors">
+                            <a href="#" class="after:absolute after:inset-0">Evaluación de Fortalezas</a>
+                          </h3>
+                          <p class="text-xs text-slate-500 line-clamp-3">Te invitamos a evaluar y conocer tus fortalezas.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="bg-slate-50 rounded-lg p-3 mb-4 border border-slate-100 flex items-center justify-between relative z-10 w-full">
+                      <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Puntaje</span>
+                      <span class="text-sm font-bold text-usilnavy">Inspector</span>
+                  </div>
+
+                  <div class="mt-auto pt-4 border-t border-slate-100 flex justify-end relative z-10">
+                      <a href="#" class="inline-flex px-4 py-2 bg-white border border-usilcyan-regular text-usilcyan-dark rounded-lg text-sm font-semibold hover:bg-usilcyan-light flex items-center gap-2 transition-colors w-full sm:w-auto justify-center">
+                          <i data-lucide="eye" class="h-4 w-4"></i> Ver resultados
+                      </a>
+                  </div>
+              </article>
+
+              <!-- Test 2 (Pendiente) -->
+               <article class="border border-slate-200 rounded-xl p-5 flex flex-col hover:border-usilnavy transition-colors shadow-sm relative group h-full">
+                  <div class="flex items-start gap-4 mb-4">
+                      <div class="w-12 h-12 bg-slate-100 text-slate-500 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-slate-200 transition-colors">
+                          <i data-lucide="circle-dashed" class="h-6 w-6"></i>
+                      </div>
+                      <div>
+                          <h3 class="font-bold text-slate-800 mb-1 leading-tight group-hover:text-usilnavy transition-colors">
+                            <a href="#" class="after:absolute after:inset-0">DISC</a>
+                          </h3>
+                          <p class="text-xs text-slate-500 line-clamp-3">Conoce tus comportamientos predominantes en ciertos entornos.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="mt-auto pt-4 border-t border-slate-100 flex justify-end relative z-10">
+                      <a href="#" class="inline-flex px-4 py-2 bg-usilnavy text-white rounded-lg text-sm font-semibold hover:bg-opacity-90 flex items-center gap-2 transition-colors w-full sm:w-auto justify-center shadow-sm">
+                          <i data-lucide="play" class="h-4 w-4"></i> Comenzar
+                      </a>
+                  </div>
+              </article>
+
+              <!-- Test 3 (Pendiente) -->
+               <article class="border border-slate-200 rounded-xl p-5 flex flex-col hover:border-usilnavy transition-colors shadow-sm relative group h-full">
+                  <div class="flex items-start gap-4 mb-4">
+                      <div class="w-12 h-12 bg-slate-100 text-slate-500 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-slate-200 transition-colors">
+                          <i data-lucide="brain" class="h-6 w-6"></i>
+                      </div>
+                      <div>
+                          <h3 class="font-bold text-slate-800 mb-1 leading-tight group-hover:text-usilnavy transition-colors">
+                            <a href="#" class="after:absolute after:inset-0">Personalidad Big Five (IPIP-NEO-120)</a>
+                          </h3>
+                          <p class="text-xs text-slate-500 line-clamp-3">El IPIP-NEO-120 (Johnson, 2014) es la versión de dominio público más completa del modelo de los Cinco Grandes Factores, validado en más de 600,000 personas. Evalúa 5 dimensiones con 30 facetas que revelan los matices de tu personalidad.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="mt-auto pt-4 border-t border-slate-100 flex justify-end relative z-10">
+                      <a href="#" class="inline-flex px-4 py-2 bg-usilnavy text-white rounded-lg text-sm font-semibold hover:bg-opacity-90 flex items-center gap-2 transition-colors w-full sm:w-auto justify-center shadow-sm">
+                          <i data-lucide="play" class="h-4 w-4"></i> Comenzar
+                      </a>
+                  </div>
+              </article>
+
+              <!-- Test 4 (Pendiente) -->
+              <article class="border border-slate-200 rounded-xl p-5 flex flex-col hover:border-usilnavy transition-colors shadow-sm relative group h-full">
+                  <div class="flex items-start gap-4 mb-4">
+                      <div class="w-12 h-12 bg-slate-100 text-slate-500 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-slate-200 transition-colors">
+                          <i data-lucide="compass" class="h-6 w-6"></i>
+                      </div>
+                      <div>
+                          <h3 class="font-bold text-slate-800 mb-1 leading-tight group-hover:text-usilnavy transition-colors">
+                            <a href="#" class="after:absolute after:inset-0">Intereses Vocacionales (RIASEC)</a>
+                          </h3>
+                          <p class="text-xs text-slate-500 line-clamp-3">El O*NET Interest Profiler, desarrollado por el Departamento del Trabajo de EE.UU., es el inventario de intereses vocacionales más utilizado del mundo, basado en la teoría de Holland.</p>
+                      </div>
+                  </div>
+                  
+                  <div class="mt-auto pt-4 border-t border-slate-100 flex justify-end relative z-10">
+                      <a href="#" class="inline-flex px-4 py-2 bg-usilnavy text-white rounded-lg text-sm font-semibold hover:bg-opacity-90 flex items-center gap-2 transition-colors w-full sm:w-auto justify-center shadow-sm">
+                          <i data-lucide="play" class="h-4 w-4"></i> Comenzar
+                      </a>
+                  </div>
+              </article>
+
+          </div>
+      </div>
+    </div>
+
+  </div>
+  
+</main>
+
+<style>
+  /* Ocultar scrollbar para las tabs móviles */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<script>
+  // Inicializamos los iconos
+  lucide.createIcons();
+</script>
+
+</body>
+</html>

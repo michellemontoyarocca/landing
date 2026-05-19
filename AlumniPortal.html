@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Alumni - Aliados USIL</title>
+  
+  <!-- Uso de Tailwind CSS vía CDN para prototipado rápido en un solo archivo -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuración de colores institucionales de USIL en Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+        /* Azul Marino USIL */
+        usilnavy: '#002A54',
+        /* Celeste / Turquesa */
+        usilcyan: {
+          light: '#E5F6FD',
+          regular: '#00A3E0',
+          dark: '#0082B3'
+        }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Iconos (Lucide Icons CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Estilos personalizados adicionales o sobreescritura */
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #F8FAFC;
+    }
+    
+    /* Animación simple para el contenido */
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Ocultar vistas por defecto */
+    .view-section {
+      display: none;
+    }
+    
+    .view-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800">
+
+  <!-- Header Superior -->
+  <header class="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6 shadow-sm">
+    <div class="flex items-center gap-4">
+      <button id="mobile-menu-btn" class="p-2 text-slate-500 hover:bg-slate-100 rounded-md lg:hidden">
+        <i data-lucide="menu" class="h-6 w-6"></i>
+      </button>
+      <div class="flex items-center gap-2">
+        <div class="h-8 w-8 bg-usilblue-dark rounded flex items-center justify-center">
+          <span class="text-white font-bold text-xl leading-none">U</span>
+        </div>
+        <h1 class="text-xl font-bold text-usilblue-dark hidden sm:block">Alumni USIL</h1>
+      </div>
+    </div>
+
+    <div class="flex items-center flex-1 max-w-md mx-4 hidden md:flex">
+      <div class="relative w-full">
+        <i data-lucide="search" class="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400"></i>
+        <input
+          type="text"
+          placeholder="Buscar empleos, empresas, o contactos..."
+          class="w-full bg-slate-50 border border-slate-300 rounded-md py-2 pl-9 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-usilcyan-regular focus:border-usilcyan-regular"
+        >
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 sm:gap-4">
+      <button class="relative p-2 text-slate-400 hover:text-slate-500">
+        <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-500 border-2 border-white"></span>
+        <i data-lucide="bell" class="h-6 w-6"></i>
+      </button>
+      <div class="h-8 w-8 rounded-full bg-usilcyan-light border border-usilcyan-regular flex items-center justify-center overflow-hidden cursor-pointer">
+        <span class="text-usilcyan-dark font-medium text-sm">JS</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout Principal -->
+  <div class="flex flex-1 overflow-hidden relative">
+    
+    <!-- Overlay oscuro para móvil -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/20 z-40 lg:hidden hidden"></div>
+
+    <!-- Sidebar Izquierdo -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out overflow-y-auto flex flex-col">
+      <div class="p-4 flex items-center justify-between lg:hidden mb-2 border-b border-gray-100">
+        <span class="font-bold text-usilblue-dark">Menú</span>
+        <button id="close-sidebar-btn" class="text-slate-500">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 space-y-1">
+        <!-- Acordeón Perfil -->
+        <div class="mb-2">
+          <button id="profile-accordion-btn" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-usilblue-dark bg-usilblue-light">
+            <div class="flex items-center">
+              <i data-lucide="user" class="h-5 w-5 mr-3 text-usilcyan-regular"></i>
+              Perfil
+            </div>
+            <i data-lucide="chevron-down" id="profile-chevron" class="h-4 w-4 text-usilcyan-regular transition-transform rotate-180"></i>
+          </button>
+          
+          <div id="profile-submenu" class="mt-1 space-y-1">
+            <a href="#" data-view="evaluaciones" class="nav-item flex items-center pl-10 pr-3 py-2 rounded-lg text-sm transition-colors text-usilcyan-dark font-medium bg-usilcyan-light/50">Evaluaciones laborales</a>
+            <a href="#" data-view="portafolio" class="nav-item flex items-center pl-10 pr-3 py-2 rounded-lg text-sm transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-50">Portafolio</a>
+            <a href="#" data-view="postulaciones" class="nav-item flex items-center pl-10 pr-3 py-2 rounded-lg text-sm transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-50">Postulaciones</a>
+            <a href="#" data-view="actividad" class="nav-item flex items-center pl-10 pr-3 py-2 rounded-lg text-sm transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-50">Actividad</a>
+            <a href="#" data-view="invitaciones" class="nav-item flex items-center pl-10 pr-3 py-2 rounded-lg text-sm transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-50">Invitaciones</a>
+            <a href="#" data-view="mi_networking" class="nav-item flex items-center pl-10 pr-3 py-2 rounded-lg text-sm transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-50">Mi networking</a>
+            <a href="#" data-view="configuracion" class="nav-item flex items-center pl-10 pr-3 py-2 rounded-lg text-sm transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-50">Configuración</a>
+          </div>
+        </div>
+
+        <!-- Otros Módulos -->
+        <div class="pt-4 mt-4 border-t border-slate-100 space-y-1">
+          <a href="#" data-view="ofertas_exclusivas" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <i data-lucide="briefcase" class="h-5 w-5 mr-3 text-slate-400"></i> Ofertas exclusivas
+          </a>
+          <a href="#" data-view="ofertas_red" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <i data-lucide="globe" class="h-5 w-5 mr-3 text-slate-400"></i> Ofertas en la red
+          </a>
+          <a href="#" data-view="networking" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <i data-lucide="users" class="h-5 w-5 mr-3 text-slate-400"></i> Networking
+          </a>
+          <a href="#" data-view="comunidad" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <i data-lucide="message-square" class="h-5 w-5 mr-3 text-slate-400"></i> Comunidad
+          </a>
+          <a href="#" data-view="embajadores" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <i data-lucide="award" class="h-5 w-5 mr-3 text-slate-400"></i> Embajadores
+          </a>
+          <a href="#" data-view="validacion" class="nav-item flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <i data-lucide="check-circle" class="h-5 w-5 mr-3 text-slate-400"></i> Validación de prácticas
+          </a>
+        </div>
+      </nav>
+
+      <div class="p-4 border-t border-slate-200 text-xs text-slate-400 text-center">
+        &copy; 2026 USIL Alumni
+      </div>
+    </aside>
+
+    <!-- Área Central de Contenido -->
+    <main class="flex-1 overflow-y-auto w-full p-4 md:p-8">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- VISTA: Evaluaciones Laborales (Vista inicial) -->
+        <div id="view-evaluaciones" class="view-section active fade-in">
+          <div class="mb-8 border-b border-slate-100 pb-5">
+            <h2 class="text-2xl font-bold text-usilblue-dark">Evaluaciones Laborales</h2>
+            <p class="text-slate-500 mt-1">Mide tus competencias y destaca tu perfil frente a las empresas.</p>
+          </div>
+          
+          <div class="grid gap-6 md:grid-cols-3 mb-8">
+            <div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm flex flex-col items-center text-center">
+              <div class="h-16 w-16 bg-usilblue-light text-usilblue-regular rounded-full flex items-center justify-center mb-4">
+                <i data-lucide="award" class="h-8 w-8"></i>
+              </div>
+              <h3 class="font-semibold text-slate-900">Nivel de empleabilidad</h3>
+              <p class="text-3xl font-bold text-usilcyan-dark mt-2">Alto</p>
+              <span class="text-sm text-slate-500 mt-1">Top 15% de tu promoción</span>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-semibold text-slate-900 mb-4">Tus evaluaciones</h3>
+          <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+            <table class="min-w-full divide-y divide-slate-200">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Evaluación</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Estado</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Resultado</th>
+                  <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Acción</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-slate-200">
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="font-medium text-slate-900">Test de Competencias Blandas</div>
+                    <div class="text-sm text-slate-500">Completado el 12/05/2026</div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completado</span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">Alto</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <button class="text-usilcyan-dark hover:text-usilblue-regular">Ver reporte</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="font-medium text-slate-900">Evaluación de Inglés Avanzado</div>
+                    <div class="text-sm text-slate-500">Aún no iniciado</div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">-</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <button class="text-usilblue-regular hover:text-usilblue-dark font-semibold">Iniciar test</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VISTA: Ofertas Exclusivas -->
+        <div id="view-ofertas_exclusivas" class="view-section fade-in">
+          <div class="mb-8 border-b border-slate-100 pb-5">
+            <h2 class="text-2xl font-bold text-usilblue-dark">Ofertas Exclusivas</h2>
+            <p class="text-slate-500 mt-1">Oportunidades laborales publicadas especialmente para la comunidad USIL.</p>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-4 mb-6">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="absolute left-3 top-3 h-5 w-5 text-slate-400"></i>
+              <input type="text" placeholder="Cargo o palabra clave" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-usilcyan-regular outline-none">
+            </div>
+            <button class="bg-usilblue-dark text-white px-6 py-2.5 rounded-lg font-medium hover:bg-usilblue-regular transition-colors">
+              Buscar
+            </button>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Oferta Card -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-5 flex flex-col h-full">
+              <div class="flex justify-between items-start mb-4">
+                <div class="h-12 w-12 rounded bg-slate-100 border border-slate-200 flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="building" class="h-6 w-6 text-slate-400"></i>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-100">
+                  95% Match
+                </span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 leading-tight mb-1">Analista de Datos Senior</h3>
+              <p class="text-usilblue-regular font-medium text-sm mb-4">Interbank</p>
+              
+              <div class="mt-auto space-y-2">
+                <div class="flex items-center text-sm text-slate-500">
+                  <i data-lucide="map-pin" class="h-4 w-4 mr-2 text-slate-400"></i> Lima, Perú
+                </div>
+                <div class="flex items-center text-sm text-slate-500">
+                  <i data-lucide="clock" class="h-4 w-4 mr-2 text-slate-400"></i> Full-time
+                </div>
+              </div>
+              
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <button class="w-full text-center py-2 bg-usilcyan-light text-usilcyan-dark font-semibold rounded-lg hover:bg-usilcyan-light/80 transition-colors">
+                  Ver detalles
+                </button>
+              </div>
+            </div>
+            <!-- Oferta Card 2 -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-5 flex flex-col h-full">
+              <div class="flex justify-between items-start mb-4">
+                <div class="h-12 w-12 rounded bg-slate-100 border border-slate-200 flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="building" class="h-6 w-6 text-slate-400"></i>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-100">
+                  88% Match
+                </span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 leading-tight mb-1">UX/UI Designer</h3>
+              <p class="text-usilblue-regular font-medium text-sm mb-4">BCP</p>
+              
+              <div class="mt-auto space-y-2">
+                <div class="flex items-center text-sm text-slate-500">
+                  <i data-lucide="map-pin" class="h-4 w-4 mr-2 text-slate-400"></i> Remoto
+                </div>
+                <div class="flex items-center text-sm text-slate-500">
+                  <i data-lucide="clock" class="h-4 w-4 mr-2 text-slate-400"></i> Full-time
+                </div>
+              </div>
+              
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <button class="w-full text-center py-2 bg-usilcyan-light text-usilcyan-dark font-semibold rounded-lg hover:bg-usilcyan-light/80 transition-colors">
+                  Ver detalles
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISTA: Genérica (Para las demás opciones) -->
+        <div id="view-generic" class="view-section fade-in">
+          <div class="mb-8 border-b border-slate-100 pb-5">
+            <h2 id="generic-title" class="text-2xl font-bold text-usilblue-dark">Título</h2>
+            <p id="generic-desc" class="text-slate-500 mt-1">Descripción.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 border-dashed p-12 flex flex-col items-center justify-center text-center">
+            <div class="h-20 w-20 bg-usilblue-light rounded-full flex items-center justify-center mb-6">
+              <i data-lucide="tool" class="h-10 w-10 text-usilblue-regular"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Módulo en construcción</h3>
+            <p class="text-slate-500 max-w-md">
+              Esta sección forma parte de las opciones del portal Alumni. Aquí se integrarán los datos correspondientes al módulo.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Script JS (Funcionalidad Dinámica) -->
+  <script>
+    // Inicializar Iconos
+    lucide.createIcons();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Elementos del DOM
+      const sidebar = document.getElementById('sidebar');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      const overlay = document.getElementById('sidebar-overlay');
+      const profileBtn = document.getElementById('profile-accordion-btn');
+      const profileSubmenu = document.getElementById('profile-submenu');
+      const profileChevron = document.getElementById('profile-chevron');
+      const navItems = document.querySelectorAll('.nav-item');
+      
+      // Control del Sidebar en Móvil
+      function toggleSidebar() {
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+      }
+
+      mobileBtn.addEventListener('click', toggleSidebar);
+      closeBtn.addEventListener('click', toggleSidebar);
+      overlay.addEventListener('click', toggleSidebar);
+
+      // Acordeón Perfil
+      profileBtn.addEventListener('click', () => {
+        const isClosed = profileSubmenu.classList.contains('hidden');
+        if (isClosed) {
+          profileSubmenu.classList.remove('hidden');
+          profileBtn.classList.replace('text-slate-700', 'text-usilblue-dark');
+          profileBtn.classList.replace('hover:bg-slate-50', 'bg-usilblue-light');
+          profileChevron.classList.add('rotate-180');
+        } else {
+          profileSubmenu.classList.add('hidden');
+          profileBtn.classList.replace('text-usilblue-dark', 'text-slate-700');
+          profileBtn.classList.replace('bg-usilblue-light', 'hover:bg-slate-50');
+          profileChevron.classList.remove('rotate-180');
+        }
+      });
+
+      // Navegación (Cambio de vistas sin recargar)
+      const dataVistas = {
+        'portafolio': { t: 'Portafolio', d: 'Gestiona tus proyectos y logros académicos.' },
+        'postulaciones': { t: 'Postulaciones', d: 'Seguimiento de tus procesos de selección.' },
+        'actividad': { t: 'Actividad', d: 'Tu historial de interacciones en el portal.' },
+        'invitaciones': { t: 'Invitaciones', d: 'Procesos exclusivos a los que has sido invitado.' },
+        'mi_networking': { t: 'Mi Networking', d: 'Tu red de contactos en la comunidad.' },
+        'configuracion': { t: 'Configuración', d: 'Preferencias de tu cuenta y privacidad.' },
+        'ofertas_red': { t: 'Ofertas en la red', d: 'Oportunidades laborales de toda la plataforma.' },
+        'networking': { t: 'Networking', d: 'Descubre y conecta con otros alumni.' },
+        'comunidad': { t: 'Comunidad', d: 'Foros, eventos y grupos de interés.' },
+        'embajadores': { t: 'Embajadores', d: 'Programa de representación institucional.' },
+        'validacion': { t: 'Validación de prácticas', d: 'Trámites y validación de horas pre-profesionales.' }
+      };
+
+      navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetView = item.getAttribute('data-view');
+          
+          // Estilos activos
+          navItems.forEach(nav => {
+            // Resetear perfil items
+            if(nav.classList.contains('pl-10')) {
+              nav.classList.remove('text-usilcyan-dark', 'font-medium', 'bg-usilcyan-light/50');
+              nav.classList.add('text-slate-500');
+            } else {
+              // Resetear main items
+              nav.classList.remove('bg-usilblue-light', 'text-usilblue-dark');
+              nav.classList.add('text-slate-600');
+            }
+          });
+
+          if(item.classList.contains('pl-10')) {
+            item.classList.remove('text-slate-500');
+            item.classList.add('text-usilcyan-dark', 'font-medium', 'bg-usilcyan-light/50');
+          } else {
+            item.classList.remove('text-slate-600');
+            item.classList.add('bg-usilblue-light', 'text-usilblue-dark');
+          }
+
+          // Cambiar Vista Visible
+          document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+          
+          const specificViewEl = document.getElementById(`view-${targetView}`);
+          if (specificViewEl) {
+            specificViewEl.classList.add('active');
+          } else {
+            // Usar vista genérica
+            const genericView = document.getElementById('view-generic');
+            document.getElementById('generic-title').textContent = dataVistas[targetView].t;
+            document.getElementById('generic-desc').textContent = dataVistas[targetView].d;
+            genericView.classList.add('active');
+          }
+
+          // Cerrar sidebar en móvil si se hace clic
+          if (window.innerWidth < 1024) {
+            toggleSidebar();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
