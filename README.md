@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Aliados USIL · prototipo de experiencia alumni
 
-# Run and deploy your AI Studio app
+Prototipo de interfaz para explorar una comunidad de egresados: perfil profesional, postulaciones, oportunidades, networking, evaluaciones y comunidad. Los perfiles, ofertas, puntuaciones y otras cifras son **datos de demostración**. Este repositorio no constituye un portal institucional ni acredita afiliación oficial con USIL.
 
-This contains everything you need to run your app locally.
+## Qué se puede explorar
 
-View your app in AI Studio: https://ai.studio/apps/5147e51a-d2f2-463f-961e-c14c3c850c8e
+- Página de entrada con accesos a comunidad y oportunidades.
+- Navegación de portal con vistas de perfil, portafolio, postulaciones, networking y evaluaciones.
+- Diseño adaptable para escritorio y móvil.
 
-## Run Locally
+## Tecnología
 
-**Prerequisites:**  Node.js
+React 19, TypeScript, Vite 6, Tailwind CSS 4, Lucide y Motion.
 
+## Desarrollo
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm ci
+npm run dev
+```
+
+Abrir `http://localhost:3000`. Para comprobar tipos y compilación:
+
+```bash
+npm run lint
+npm run build
+```
+
+La aplicación actual funciona con datos locales de demostración. No requiere `GEMINI_API_KEY`; la referencia previa a esa variable pertenecía a la plantilla inicial y no describe el funcionamiento actual.
+
+## Próximos pasos
+
+1. Sustituir datos de muestra por una API con autorización y políticas de privacidad.
+2. Validar flujos con egresados reales y pruebas de accesibilidad.
+3. Dividir `src/App.tsx` en módulos y cargar vistas bajo demanda para reducir el paquete inicial.
+4. Revisar dependencias antes de un despliegue público.

@@ -389,21 +389,15 @@ function ViewHeader({
   );
 }
 
-function ViewHomeMock() {
+function ViewHomeMock({ onExplore, onMarketplace }: { onExplore: () => void; onMarketplace: () => void }) {
   return (
     <div className="flex-1 overflow-y-auto bg-[#F9FAFB] flex flex-col">
-      <div className="w-full relative min-h-[520px] flex items-center justify-center text-white py-24 px-8 text-center overflow-hidden bg-[#11216a]">
-        <video 
-          className="absolute inset-0 w-full h-full object-cover z-0"
-          autoPlay 
-          muted 
-          loop 
-          playsInline
-        >
-          <source src="https://reqlut2.s3.sa-east-1.amazonaws.com/reqlut-images/usil/home/home.mp4?v=88" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 z-10" style={{ background: "rgba(17, 33, 106, 0.62)" }}></div>
+      <div className="w-full relative min-h-[520px] flex items-center justify-center text-white py-24 px-8 text-center overflow-hidden bg-[radial-gradient(circle_at_75%_20%,#19a8cb_0%,#17297b_35%,#0c174e_78%)]">
+        <div aria-hidden="true" className="absolute -right-24 -top-44 h-[570px] w-[570px] rounded-full border border-white/15" />
+        <div aria-hidden="true" className="absolute -right-5 -top-24 h-[410px] w-[410px] rounded-full border border-white/15" />
+        <div aria-hidden="true" className="absolute bottom-10 left-10 h-24 w-24 rotate-12 rounded-3xl border border-cyan-300/30" />
         <div className="relative z-20 max-w-4xl mx-auto flex flex-col items-center justify-center w-full h-full">
+          <span className="mb-6 rounded-full border border-cyan-200/50 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.16em]">Conexiones que abren caminos</span>
           <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
             Bienvenido a Aliados USIL
           </h1>
@@ -411,11 +405,11 @@ function ViewHomeMock() {
             Encuentra eventos, oportunidades del mercado y accesos institucionales para potenciar tu desarrollo profesional y conectar con la corporación educativa.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-             <button className="bg-cyan-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-cyan-600 transition-colors">
-                Descubrir eventos
+             <button onClick={onExplore} className="bg-cyan-400 text-[#0c174e] px-8 py-3 rounded-full font-bold hover:bg-cyan-300 transition-colors">
+                Explorar comunidad
              </button>
-             <button className="bg-white/10 backdrop-blur-sm text-white px-8 py-3 rounded-lg font-bold border border-white/20 hover:bg-white/20 transition-colors">
-                Marketplace
+             <button onClick={onMarketplace} className="bg-white/10 backdrop-blur-sm text-white px-8 py-3 rounded-full font-bold border border-white/30 hover:bg-white/20 transition-colors">
+                Ver oportunidades
              </button>
           </div>
         </div>
@@ -664,6 +658,12 @@ export default function App() {
     setIsProfileOpen(true);
   };
 
+  const openPortalView = (view: ViewId) => {
+    setIsPortalActive(true);
+    setCurrentView(view);
+    setIsSidebarOpen(false);
+  };
+
   const handleNavigateHome = () => {
     setIsPortalActive(false);
   };
@@ -724,6 +724,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F3F4F6] font-sans flex flex-col overflow-hidden">
+      <div className="bg-[#08113d] px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-cyan-100">Prototipo de interfaz · Contenido y perfiles de demostración</div>
       <Header
         onMenuToggle={toggleSidebar}
         isPortalActive={isPortalActive}
@@ -733,7 +734,7 @@ export default function App() {
 
       <div className="flex flex-1 overflow-hidden">
         {!isPortalActive ? (
-          <ViewHomeMock />
+          <ViewHomeMock onExplore={() => openPortalView("comunidad")} onMarketplace={() => openPortalView("ofertas_red")} />
         ) : (
           <>
             {/* Sidebar Overlay (Mobile) */}
